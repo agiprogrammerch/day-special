@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Girlfriend Day ❤️</title>
+<meta name="description" content="An interactive love letter — a little world made for only one person." />
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800;900&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+<!-- Tailwind (Play CDN) -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Motion One (vanilla) -->
+<script src="https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.js"></script>
+
+<!-- Lenis smooth scroll -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+
+<!-- canvas-confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: "#ff4d8d",
+          secondary: "#ff7eb3",
+          accent: "#6a1b9a",
+          background: "#fff8fc",
+          ink: "#222222",
+          "ink-soft": "#5c4b57",
+        },
+        fontFamily: {
+          display: ['"Playfair Display"', "serif"],
+          script: ['"Dancing Script"', "cursive"],
+          sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  :root { color-scheme: light; }
+  * { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  html, body { background-color: #fff8fc; color: #222222; }
+  body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; overflow-x: hidden; }
+  body.locked { overflow: hidden; height: 100vh; }
+  ::selection { background: rgba(255,77,141,.25); color: #6a1b9a; }
+
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg,#ff4d8d,#6a1b9a);
+    border-radius: 999px; border: 3px solid #fff8fc;
+  }
+
+  .text-gradient { background: linear-gradient(115deg,#ff4d8d 0%,#ff7eb3 45%,#6a1b9a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .text-gradient-soft { background: linear-gradient(115deg,#ff4d8d 0%,#ff7eb3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .glass { background: rgba(255,255,255,.55); backdrop-filter: blur(18px) saturate(165%); -webkit-backdrop-filter: blur(18px) saturate(165%); border: 1px solid rgba(255,255,255,.65); }
+  .glass-dark { background: rgba(43,16,58,.42); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(255,255,255,.14); }
+
+  .paper { background-color:#fffaf3; background-image: repeating-linear-gradient(to bottom, transparent, transparent 33px, rgba(255,126,179,.28) 33px, rgba(255,126,179,.28) 34px); }
+
+  .shadow-soft { box-shadow: 0 24px 70px -28px rgba(106,27,154,.45); }
+  .shadow-glow { box-shadow: 0 0 80px -12px rgba(255,77,141,.6); }
+
+  .noise { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E"); }
+
+  .preserve-3d { transform-style: preserve-3d; }
+  .backface-hidden { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+  .perspective { perspective: 1600px; }
+
+  /* Reveal-on-scroll */
+  [data-reveal] { opacity: 0; transform: translateY(34px); filter: blur(12px); transition: opacity .85s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.22,1,.36,1), filter .85s cubic-bezier(.22,1,.36,1); will-change: opacity, transform; }
+  [data-reveal].revealed { opacity: 1; transform: none; filter: none; }
+
+  .tilt-x [data-reveal-left] { transform: translateX(-48px); }
+  .tilt-x [data-reveal-right] { transform: translateX(48px); }
+  [data-reveal-left], [data-reveal-right] { opacity: 0; filter: blur(8px); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1), filter .8s cubic-bezier(.22,1,.36,1); }
+  [data-reveal-left].revealed, [data-reveal-right].revealed { opacity: 1; transform: none; filter: none; }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  .animate-blink { animation: blink 1.1s step-end infinite; }
+
+  @keyframes float-y { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+  .animate-float-y { animation: float-y 4.5s ease-in-out infinite; }
+
+  @keyframes heartbeat { 0%,40%,100%{transform:scale(1)} 15%{transform:scale(1.18)} 30%{transform:scale(1)} 55%{transform:scale(1.1)} }
+  .animate-heartbeat { animation: heartbeat 1.5s ease-in-out infinite; transform-origin: center; }
+
+  @keyframes aurora-a { 0%{transform:translate3d(0,0,0) scale(1)} 50%{transform:translate3d(5%,-4%,0) scale(1.15)} 100%{transform:translate3d(0,0,0) scale(1)} }
+  @keyframes aurora-b { 0%{transform:translate3d(0,0,0) scale(1)} 50%{transform:translate3d(-4%,4%,0) scale(1.18)} 100%{transform:translate3d(0,0,0) scale(1)} }
+  @keyframes aurora-c { 0%{transform:translate3d(0,0,0) scale(1)} 50%{transform:translate3d(4%,-3%,0) scale(1.12)} 100%{translate3d(0,0,0) scale(1)} }
+
+  @keyframes drift-up { 0%{transform:translateY(0) translateX(0) rotate(0);opacity:0} 10%{opacity:var(--o,.5)} 90%{opacity:var(--o,.5)} 100%{transform:translateY(-118vh) translateX(40px) rotate(40deg);opacity:0} }
+
+  @keyframes twinkle { 0%,100%{opacity:.25;transform:scale(.8)} 50%{opacity:1;transform:scale(1.2)} }
+  @keyframes lantern-rise { 0%{transform:translateY(0) translateX(0);opacity:0} 12%{opacity:1} 88%{opacity:1} 100%{transform:translateY(-135vh) translateX(10px);opacity:0} }
+
+  .aurora-blob { position: absolute; border-radius: 9999px; filter: blur(90px); will-change: transform; }
+
+  .scrollbar-hidden::-webkit-scrollbar { display:none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    [data-reveal], [data-reveal-left], [data-reveal-right] { opacity: 1 !important; transform: none !important; filter: none !important; }
+  }
+</style>
+</head>
+<body class="bg-background text-ink">
+
+<!-- ============ FIXED BACKGROUND ============ -->
+<div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" id="auroraBg">
+  <div class="absolute inset-0 bg-background"></div>
+  <div class="aurora-blob" style="left:-15%;top:-20%;width:65vmax;height:65vmax;background:radial-gradient(circle at center,rgba(255,77,141,.55),transparent 62%);animation:aurora-a 24s ease-in-out infinite"></div>
+  <div class="aurora-blob" style="right:-18%;top:8%;width:55vmax;height:55vmax;background:radial-gradient(circle at center,rgba(255,126,179,.5),transparent 62%);animation:aurora-b 28s ease-in-out infinite"></div>
+  <div class="aurora-blob" style="bottom:-25%;left:25%;width:60vmax;height:60vmax;background:radial-gradient(circle at center,rgba(106,27,154,.34),transparent 62%);animation:aurora-c 32s ease-in-out infinite"></div>
+  <div class="absolute inset-0 noise opacity-[0.05] mix-blend-soft-light"></div>
+  <canvas id="particleCanvas" class="absolute inset-0"></canvas>
+</div>
+
+<!-- ============ SCROLL PROGRESS ============ -->
+<div class="fixed inset-x-0 top-0 z-[140] h-1 origin-left bg-[linear-gradient(90deg,#ff4d8d,#ff7eb3,#6a1b9a)]" id="scrollProgress" style="transform:scaleX(0)"></div>
+
+<!-- ============ MOUSE FOLLOWER ============ -->
+<div id="mouseFollower" class="pointer-events-none fixed left-0 top-0 z-[120] hidden h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full md:block" style="background:rgba(255,77,141,.8);mix-blend-mode:multiply;filter:blur(3px)"></div>
+
+<!-- ============ SOUND TOGGLE ============ -->
+<button id="soundToggle" class="fixed right-5 top-5 z-[130] grid h-11 w-11 place-items-center rounded-full glass text-accent shadow-soft transition-transform hover:scale-110" aria-label="Toggle music">
+  <i class="fa-solid fa-volume-xmark text-sm"></i>
+</button>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div id="loader" class="fixed inset-0 z-[200] grid place-items-center overflow-hidden bg-background">
+  <canvas id="loaderParticles" class="absolute inset-0 opacity-70"></canvas>
+  <div class="absolute inset-0" style="background:radial-gradient(circle at center,rgba(255,126,179,.2),transparent 60%)"></div>
+  <div class="relative z-10 flex flex-col items-center px-6 text-center">
+    <div class="relative mb-8 h-28 w-28">
+      <div class="absolute inset-0 rounded-full bg-primary/30 blur-2xl"></div>
+      <svg viewBox="0 0 32 29.6" class="relative h-28 w-28 animate-heartbeat drop-shadow-[0_8px_30px_rgba(255,77,141,.55)]">
+        <defs><linearGradient id="loadHeart" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff7eb3"/><stop offset="55%" stop-color="#ff4d8d"/><stop offset="100%" stop-color="#6a1b9a"/></linearGradient></defs>
+        <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z" fill="url(#loadHeart)"/>
+      </svg>
+    </div>
+    <p class="font-display text-lg text-ink/80">Loading our memories<span class="animate-blink">…</span></p>
+    <div class="mt-6 h-1.5 w-64 max-w-[72vw] overflow-hidden rounded-full bg-accent/10">
+      <div id="loaderBar" class="h-full rounded-full bg-[linear-gradient(90deg,#ff4d8d,#ff7eb3,#6a1b9a)] transition-[width] duration-200 ease-out" style="width:0%"></div>
+    </div>
+    <p class="mt-3 text-sm tabular-nums text-ink/50" id="loaderPct">0%</p>
+  </div>
+</div>
+
+<main>
+<!-- ============ HERO ============ -->
+<section id="hero" class="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-6">
+  <div id="heroHearts" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+  <div id="heroContent" class="relative z-10 mx-auto max-w-4xl text-center">
+    <div class="mx-auto mb-7 inline-flex items-center gap-2 rounded-full glass px-4 py-2 text-sm text-accent">
+      <i class="fa-solid fa-heart text-[0.7rem] text-primary"></i> A little something, just for you
+    </div>
+    <h1 id="heroHeading" class="font-display text-[clamp(2.75rem,9vw,6.75rem)] font-bold leading-[1.06] tracking-tight">
+      <span class="text-gradient">Happy</span> <span class="text-gradient">Girlfriend</span> <span class="text-gradient">Day</span> <span>❤️</span>
+    </h1>
+    <p class="mx-auto mt-7 max-w-xl text-lg text-ink-soft md:text-xl">
+      This entire little world was made <span class="font-semibold text-accent"><span id="typewriter"></span></span>
+    </p>
+    <div class="mt-10">
+      <button data-magnetic data-scroll="story" class="magnetic-btn relative inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 font-semibold text-white shadow-[0_18px_45px_-12px_rgba(255,77,141,.7)] bg-[linear-gradient(120deg,#ff4d8d,#ff7eb3_55%,#6a1b9a)]">
+        <span class="relative z-10 inline-flex items-center gap-2">Begin our story <i class="fa-solid fa-heart text-sm"></i></span>
+      </button>
+    </div>
+  </div>
+  <button data-scroll="story" class="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-ink/50">
+    <span class="text-[0.65rem] uppercase tracking-[0.32em]">Scroll</span>
+    <span class="relative flex h-9 w-5 justify-center rounded-full border border-ink/30 pt-1.5"><span class="h-1.5 w-1.5 rounded-full bg-primary" style="animation:float-y 1.6s ease-in-out infinite"></span></span>
+    <i class="fa-solid fa-chevron-down text-xs"></i>
+  </button>
+</section>
+
+<!-- ============ STORY TIMELINE ============ -->
+<section id="story" class="relative px-6 py-28 md:py-40">
+  <div class="mx-auto max-w-5xl">
+    <div class="text-center">
+      <div data-reveal class="inline-flex items-center gap-4 rounded-full glass px-5 py-2 text-accent/80">
+        <span class="text-xs font-semibold tracking-widest opacity-70">01</span>
+        <span class="h-px w-8 bg-gradient-to-r from-primary to-accent"></span>
+        <span class="text-[0.7rem] font-semibold uppercase tracking-[0.34em]">Our Story</span>
+      </div>
+      <h2 data-reveal class="mt-6 font-display text-[clamp(2rem,6vw,4rem)] font-bold leading-tight">How we found <span class="text-gradient">each other</span></h2>
+      <p data-reveal class="mx-auto mt-4 max-w-xl text-ink-soft" style="transition-delay:.1s">Every great love has a beginning. Here is ours — one quiet, wonderful moment at a time.</p>
+    </div>
+    <div id="timeline" class="relative mt-16 md:mt-24">
+      <div class="absolute left-5 top-0 h-full w-px -translate-x-1/2 bg-accent/15 md:left-1/2"></div>
+      <div id="timelineLine" class="absolute left-5 top-0 h-full w-px -translate-x-1/2 bg-[linear-gradient(180deg,#ff4d8d,#6a1b9a)] md:left-1/2" style="transform-origin:top;transform:translateX(-50%) scaleY(0)"></div>
+      <div id="timelineItems" class="space-y-14 md:space-y-24"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOVE COUNTER ============ -->
+<section id="counter" class="relative px-6 py-28 md:py-36">
+  <div class="mx-auto max-w-4xl text-center">
+    <div data-reveal class="inline-flex items-center gap-4 rounded-full glass px-5 py-2 text-accent/80">
+      <span class="text-xs font-semibold tracking-widest opacity-70">03</span>
+      <span class="h-px w-8 bg-gradient-to-r from-primary to-accent"></span>
+      <span class="text-[0.7rem] font-semibold uppercase tracking-[0.34em]">Time Together</span>
+    </div>
+    <h2 data-reveal class="mt-6 font-display text-[clamp(2rem,6vw,4rem)] font-bold leading-tight">Every second since <span class="text-gradient">you</span></h2>
+    <p data-reveal class="mx-auto mt-4 max-w-xl text-ink-soft" style="transition-delay:.1s">Time has a way of feeling endless with you. Here is exactly how long I have been the luckiest.</p>
+    <div class="mt-12 flex flex-wrap items-center justify-center gap-3 md:gap-5">
+      <div class="relative flex min-w-[5.5rem] flex-col items-center rounded-2xl bg-white/70 px-4 py-6 shadow-soft backdrop-blur-md md:min-w-[8rem] md:px-8 md:py-8"><span id="c-days" class="font-display text-4xl font-bold tabular-nums text-ink md:text-6xl">0</span><span class="mt-2 text-[0.65rem] uppercase tracking-[0.25em] text-ink-soft md:text-xs">Days</span></div>
+      <div class="relative flex min-w-[5.5rem] flex-col items-center rounded-2xl bg-white/70 px-4 py-6 shadow-soft backdrop-blur-md md:min-w-[8rem] md:px-8 md:py-8"><span id="c-hours" class="font-display text-4xl font-bold tabular-nums text-ink md:text-6xl">00</span><span class="mt-2 text-[0.65rem] uppercase tracking-[0.25em] text-ink-soft md:text-xs">Hours</span></div>
+      <div class="relative flex min-w-[5.5rem] flex-col items-center rounded-2xl bg-white/70 px-4 py-6 shadow-soft backdrop-blur-md md:min-w-[8rem] md:px-8 md:py-8"><span id="c-mins" class="font-display text-4xl font-bold tabular-nums text-ink md:text-6xl">00</span><span class="mt-2 text-[0.65rem] uppercase tracking-[0.25em] text-ink-soft md:text-xs">Minutes</span></div>
+      <div class="relative flex min-w-[5.5rem] flex-col items-center rounded-2xl glass px-4 py-6 shadow-soft md:min-w-[8rem] md:px-8 md:py-8"><i class="fa-solid fa-heart absolute -top-2.5 left-1/2 h-5 w-5 -translate-x-1/2 text-primary"></i><span id="c-secs" class="font-display text-4xl font-bold tabular-nums text-ink md:text-6xl">00</span><span class="mt-2 text-[0.65rem] uppercase tracking-[0.25em] text-ink-soft md:text-xs">Seconds</span></div>
+    </div>
+    <p data-reveal class="mt-8 inline-flex items-center gap-2 text-sm text-ink-soft" style="transition-delay:.2s"><i class="fa-solid fa-infinity text-primary"></i> Counting since <span id="startedOn"></span> — and never stopping.</p>
+  </div>
+</section>
+
+<!-- ============ REASONS GRID ============ -->
+<section id="reasons" class="relative px-6 py-28 md:py-36">
+  <div class="mx-auto max-w-6xl">
+    <div class="text-center">
+      <div data-reveal class="inline-flex items-center gap-4 rounded-full glass px-5 py-2 text-accent/80">
+        <span class="text-xs font-semibold tracking-widest opacity-70">04</span>
+        <span class="h-px w-8 bg-gradient-to-r from-primary to-accent"></span>
+        <span class="text-[0.7rem] font-semibold uppercase tracking-[0.34em]">Reasons I Love You</span>
+      </div>
+      <h2 data-reveal class="mt-6 font-display text-[clamp(2rem,6vw,4rem)] font-bold leading-tight">One hundred <span class="text-gradient">reasons</span></h2>
+      <p data-reveal class="mx-auto mt-4 max-w-xl text-ink-soft" style="transition-delay:.1s">Tap any card to turn it over. A hundred tiny reasons, and still not nearly enough.</p>
+    </div>
+    <div id="reasonsGrid" class="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"></div>
+  </div>
+</section>
+
+<!-- ============ HEART GARDEN ============ -->
+<section id="garden" class="relative px-6 py-28 md:py-36">
+  <div class="mx-auto max-w-5xl text-center">
+    <div data-reveal class="inline-flex items-center gap-4 rounded-full glass px-5 py-2 text-accent/80">
+      <span class="text-xs font-semibold tracking-widest opacity-70">05</span>
+      <span class="h-px w-8 bg-gradient-to-r from-primary to-accent"></span>
+      <span class="text-[0.7rem] font-semibold uppercase tracking-[0.34em]">Heart Garden</span>
+    </div>
+    <h2 data-reveal class="mt-6 font-display text-[clamp(2rem,6vw,4rem)] font-bold leading-tight">Plant a little <span class="text-gradient">love</span></h2>
+    <p data-reveal class="mx-auto mt-4 max-w-xl text-ink-soft" style="transition-delay:.1s">Click anywhere in the garden below and watch hearts, flowers and butterflies bloom.</p>
+  </div>
+  <div data-reveal id="gardenBox" class="relative mt-12 h-[58vh] min-h-[380px] w-full cursor-crosshair select-none overflow-hidden rounded-[2rem] glass" style="transition-delay:.15s">
+    <div class="absolute inset-0" style="background:radial-gradient(circle at 50% 118%,rgba(255,126,179,.4),transparent 60%)"></div>
+    <div class="absolute inset-0" style="background:radial-gradient(circle at 50% -10%,rgba(106,27,154,.18),transparent 55%)"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-5 flex items-center justify-center gap-2 text-sm text-ink-soft/80"><i class="fa-solid fa-arrow-pointer text-primary"></i> Click anywhere to bloom</div>
+  </div>
+</section>
+
+<!-- ============ SECRET LETTERS ============ -->
+<section id="letters" class="relative px-6 py-28 md:py-36">
+  <div class="mx-auto max-w-5xl text-center">
+    <div data-reveal class="inline-flex items-center gap-4 rounded-full glass px-5 py-2 text-accent/80">
+      <span class="text-xs font-semibold tracking-widest opacity-70">06</span>
+      <span class="h-px w-8 bg-gradient-to-r from-primary to-accent"></span>
+      <span class="text-[0.7rem] font-semibold uppercase tracking-[0.34em]">Secret Letters</span>
+    </div>
+    <h2 data-reveal class="mt-6 font-display text-[clamp(2rem,6vw,4rem)] font-bold leading-tight">Open a <span class="text-gradient">letter</span></h2>
+    <p data-reveal class="mx-auto mt-4 max-w-xl text-ink-soft" style="transition-delay:.1s"><span id="letterCount"></span> little love notes, each sealed in its own envelope, just waiting to be unfolded by you.</p>
+  </div>
+  <div id="envelopes" class="mt-16 flex flex-wrap items-end justify-center gap-5 md:gap-8"></div>
+</section>
+
+<!-- ============ PROMISES ============ -->
+<section id="promises" class="relative px-6 py-28 md:py-36">
+  <div class="mx-auto max-w-3xl text-center">
+    <div data-reveal class="inline-flex items-center gap-4 rounded-full glass px-5 py-2 text-accent/80">
+      <span class="text-xs font-semibold tracking-widest opacity-70">07</span>
+      <span class="h-px w-8 bg-gradient-to-r from-primary to-accent"></span>
+      <span class="text-[0.7rem] font-semibold uppercase tracking-[0.34em]">Promises</span>
+    </div>
+    <h2 data-reveal class="mt-6 font-display text-[clamp(2rem,6vw,4rem)] font-bold leading-tight">Promises I will <span class="text-gradient">keep</span></h2>
+    <p data-reveal class="mx-auto mt-4 max-w-xl text-ink-soft" style="transition-delay:.1s">Written from the heart, one careful word at a time.</p>
+  </div>
+  <div data-reveal class="relative mx-auto mt-14 max-w-2xl rotate-[-0.4deg] rounded-[2rem] bg-[#fffaf3] paper p-8 shadow-soft md:p-12" style="transition-delay:.15s">
+    <span class="absolute left-7 top-6 bottom-6 w-[2px] rounded bg-[#ff9bc4]/60"></span>
+    <ul id="promiseList" class="ml-6 space-y-8 font-script text-2xl leading-[1.75] text-accent/90 md:text-[1.7rem]"></ul>
+  </div>
+</section>
+
+<!-- ============ FINAL LETTER ============ -->
+<section id="letter" class="relative px-6 py-28 md:py-40">
+  <div id="finalLetterWrap" class="mx-auto max-w-2xl text-center">
+    <div data-reveal class="inline-flex items-center gap-4 rounded-full glass px-5 py-2 text-accent/80">
+      <span class="text-xs font-semibold tracking-widest opacity-70">08</span>
+      <span class="h-px w-8 bg-gradient-to-r from-primary to-accent"></span>
+      <span class="text-[0.7rem] font-semibold uppercase tracking-[0.34em]">A Letter For You</span>
+    </div>
+    <div class="mt-10 rounded-[1.75rem] bg-[#fffdfb] p-8 text-left shadow-soft md:p-12">
+      <div class="mb-6 flex items-center gap-2 text-primary"><i class="fa-solid fa-feather"></i><span class="text-xs font-semibold uppercase tracking-[0.25em] text-ink-soft">For you, only you</span></div>
+      <div class="whitespace-pre-line font-script text-xl leading-relaxed text-ink md:text-2xl"><span id="finalLetter" data-type></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL SURPRISE ============ -->
+<section id="surprise" class="relative px-6 py-28 md:py-40 overflow-hidden">
+  <div id="surpriseHearts" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+  <div id="surpriseWrap" class="relative mx-auto max-w-2xl text-center">
+    <div data-reveal class="inline-flex items-center gap-4 rounded-full glass px-5 py-2 text-accent/80">
+      <span class="text-xs font-semibold tracking-widest opacity-70">09</span>
+      <span class="h-px w-8 bg-gradient-to-r from-primary to-accent"></span>
+      <span class="text-[0.7rem] font-semibold uppercase tracking-[0.34em]">One Last Thing</span>
+    </div>
+    <h2 data-reveal class="mt-6 font-display text-[clamp(2rem,6vw,4rem)] font-bold leading-tight">Whatever you do…</h2>
+    <p data-reveal class="mx-auto mt-4 max-w-md text-ink-soft" style="transition-delay:.1s">…please don't press the big, glowing, impossible-to-resist button below.</p>
+    <div class="relative mt-12 flex justify-center">
+      <div class="absolute h-40 w-40 rounded-full bg-primary/30 blur-3xl animate-float-y"></div>
+      <button id="dontClick" class="magnetic-btn animate-float-y relative z-10 inline-flex items-center justify-center gap-2 rounded-full px-10 py-5 text-lg font-semibold text-white shadow-[0_18px_45px_-12px_rgba(255,77,141,.7)] bg-[linear-gradient(120deg,#ff4d8d,#ff7eb3_55%,#6a1b9a)]">
+        <span class="relative z-10 inline-flex items-center gap-2"><i class="fa-solid fa-gift"></i> <span id="dontClickLabel">Don't Click</span></span>
+      </button>
+    </div>
+    <p id="surpriseNote" class="mt-8 hidden font-script text-2xl text-accent">And yet — of course you did. That's exactly why I love you. 😊</p>
+  </div>
+</section>
+
+<!-- ============ ENDING ============ -->
+<section id="ending" class="relative min-h-[100svh] overflow-hidden">
+  <div class="absolute inset-0" style="background:radial-gradient(circle at 50% 125%,#3a1052,#160722 60%)"></div>
+  <div id="endingSky" class="absolute inset-0"></div>
+  <div class="absolute right-[12%] top-[12%] h-24 w-24 rounded-full md:h-32 md:w-32" style="background:radial-gradient(circle at 35% 30%,#fff6fb,#ffe0ee 55%,#ff9bc4);box-shadow:0 0 90px 28px rgba(255,180,210,.35)"></div>
+  <div class="absolute left-[14%] top-[26%] h-10 w-10 rounded-full bg-white/90 blur-[1px]" style="box-shadow:0 0 40px 14px rgba(255,255,255,.25)"></div>
+  <div class="relative z-10 grid min-h-[100svh] place-items-center px-6 text-center">
+    <div>
+      <h1 data-reveal class="font-display text-[clamp(2.4rem,8vw,5.5rem)] font-bold leading-[0.95] text-white">Happy Girlfriend Day</h1>
+      <div data-reveal class="mt-4 text-5xl">❤️</div>
+      <p data-reveal class="mt-8 text-lg text-white/80 md:text-xl" style="transition-delay:.1s">Thank you for existing.</p>
+      <p data-reveal class="mt-2 font-script text-4xl text-[#ffb6cf] md:text-5xl" style="transition-delay:.2s">I love you.</p>
+      <p data-reveal class="mt-12 text-xs uppercase tracking-[0.4em] text-white/40" style="transition-delay:.6s">Made with love · just for you</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var isTouch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+  var Motion = window.Motion || {};
+  var $ = function(s,c){ return (c||document).querySelector(s); };
+  var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  /* ---------------- DATA ---------------- */
+  var START_DATE = "2026-04-12T02:28:00";
+  var TIMELINE = [
+    { title:"We Met", date:"The first hello", icon:"fa-handshake", desc:"A single moment that quietly rearranged everything. The world tilted, the noise faded, and suddenly you were standing in the middle of my story." },
+    { title:"We Talked", date:"The endless conversations", icon:"fa-comments", desc:"Hours melted into words that felt like coming home. We talked until the sun came up and still never ran out of things to say." },
+    { title:"We Laughed", date:"The inside jokes", icon:"fa-face-laugh-beam", desc:"Silly faces, terrible puns, and a kind of joy I had never felt before. With you, laughter became our very own language." },
+    { title:"We Became Best People", date:"The becoming", icon:"fa-heart", desc:"Somewhere between the late nights and the little things, you became my person — the first call, the safe place, the best person." },
+    { title:"We Fell in Love", date:"The forever", icon:"fa-heart-pulse", desc:"Not all at once, but all at the same time. A slow, certain fall that I would take a thousand times over — because it led to you." }
+  ];
+
+  var MESSAGES = ["If I had to live my life over again, I'd find you sooner so I could love you longer.","You are the poem I never knew how to write, finally finished.","Every love song suddenly makes sense the moment you walk into the room.","You're my favourite notification, my favourite thought, my favourite person.","In a world full of ordinary, you have always been my extraordinary.","I love you not only for who you are, but for who I am whenever I'm with you.","You are the calm inside my chaos and the music inside my silence.","My favourite place in the whole world is right beside you.","If forever exists, I would like to spend every second of it loving you.","Thank you — for being the best part of all of my ordinary days.","You make the word 'forever' feel like it still isn't quite enough.","You are my today, and every single one of my tomorrows.","Even on the days the world feels heavy, you make it feel like it's carrying me instead.","You are the reason I started believing in soft, gentle things again.","Somewhere between your laugh and your heartbeat, I found my favourite place.","I would choose you in a hundred lifetimes, in a hundred worlds, in any version of reality.","Your hand in mine is the safest place I have ever known.","Every road I take seems to lead back to you — and I wouldn't have it any other way.","You are the wish I made on every star, long before I even knew your name.","With you, even the quiet moments feel like they're saying something wonderful.","I love every version of you — the sleepy one, the silly one, the brave one. All of them.","If loving you is a story, I never, ever want to reach the last page.","You turned all of my 'maybe someday' into 'right now, with you'.","Of all the people in the whole wide world, I am so unbelievably glad it's you."];
+  var PROMISES = ["I promise to hold your hand through every storm and every season of our life.","I promise to choose you — on the bright days, and especially on the hard ones.","I promise to make you laugh when all you want to do is cry.","I promise to listen, to learn, and to keep growing right beside you.","I promise to love you a little more today than I did yesterday.","I promise to never stop choosing us, for as long as you'll have me."];
+  var FINAL_LETTER = "My love,\n\nIf you ever wonder how much you mean to me, know this: you are my very first thought each morning and my last one every night. You make ordinary days shimmer and soften every hard one.\n\nThank you for choosing me, for staying, and for being exactly, wonderfully you. I would search the whole world over just to find my way back to you.\n\nHappy Girlfriend Day — today, tomorrow, and always.\n\nYours, always ❤️";
+  var REASONS = ["Your smile can turn my worst day completely around.","The way your eyes light up when you talk about something you love.","You make ordinary moments feel a little bit magical.","Your laugh is, without question, my favourite sound.","You believe in me even when I forget how to believe in myself.","The little messages you send just to say hi.","You remember the tiny things that everyone else forgets.","You make me want to be a better person every single day.","The gentle way you say my name.","Your kindness is quietly contagious.","You are beautiful inside and out.","You make me laugh until my cheeks actually hurt.","The way you tuck your hair behind your ear.","You feel like home, no matter where we are.","You never, ever give up on us.","Your hugs can heal almost anything.","You listen — really, truly listen.","You are strong in the softest, quietest ways.","The way you dance when you think nobody is watching.","You make me feel completely understood.","Your enthusiasm for the little things is adorable.","You dream big, and I love that about you.","You are endlessly patient with all of my nonsense.","The way you reach for my hand without thinking.","You turn simple coffee dates into little adventures.","You celebrate even my smallest wins.","Your endless curiosity about the world.","You are careful and gentle with my heart.","The way you scrunch up your nose.","You are my favourite person to do absolutely nothing with.","You make comfortable silence feel like a gift.","You are thoughtful in ways that nobody else is.","Your scent — I would know it anywhere.","You forgive easily and you love deeply.","You make rainy days feel warm and cosy.","The way you fall asleep mid-sentence.","You support my dreams without a single question.","You are wonderfully, beautifully you.","You bring out the softest side of me.","You are the first person I want to share any news with.","Your voice can quiet my entire mind.","You make long drives feel far too short.","You surprise me in the very best ways.","The way you look when you are deep in concentration.","You are honest with me, even when it's hard.","You make me feel chosen, every single day.","Your stubbornness — most of the time, anyway.","You love with your whole entire heart.","You make me wish I could slow time down.","The way you say 'we' instead of 'I'.","You always look for the good in people.","You make me feel a little braver.","The way you steal my hoodies.","You make the idea of home feel like a person.","You are my lucky charm.","You never let me feel alone.","The way your hand fits perfectly inside mine.","You make sunsets look even better.","You are my very best person.","You laugh at my terrible jokes anyway.","The way you always text me good morning.","You make me feel like I am enough.","You are graceful even when you stumble.","You make me grateful to simply be alive.","The way you quietly care about everyone around you.","You make Mondays feel survivable.","You make the future feel exciting.","The way you rest your head on my shoulder.","You turn all of my chaos into calm.","You are the best kind of plot twist.","The way you get excited over the smallest things.","You make me believe in real love stories.","You are my favourite hello and my hardest goodbye.","The way you look up at the stars beside me.","You make every season feel special.","You are my favourite habit.","The way you remember my favourite song.","You make me want to write love letters.","You are the calm to my storm.","The way you smile with your whole face.","You make ordinary life feel like a movie.","You are the reason I smile at my phone.","You love fiercely and without conditions.","The way you make everything feel okay again.","You are my home, wherever you happen to be.","The way you light up every room you enter.","You make me a softer, kinder person.","You are my forever and my always.","The way you say 'I love you' like it means the whole universe.","You make every day worth waking up for.","You are the answer to questions I didn't know I was asking.","The way you hold onto me.","You make me believe in a little bit of magic.","You are the best thing I never even planned for.","The way you make me feel invincible.","You make the whole world brighter just by being in it.","You are my favourite story to tell.","The way you choose me, again and again.","Because you are simply you — and that is everything."];
+
+  /* ---------------- UTIL ---------------- */
+  function el(tag, cls, html){ var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e; }
+  function rnd(a,b){ return a + Math.random()*(b-a); }
+  function pad(n){ return n<10 ? "0"+n : ""+n; }
+
+  /* ---------------- REVEAL OBSERVER ---------------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("revealed"); io.unobserve(en.target); } });
+  }, { threshold: 0.12, rootMargin: "0px 0px -10% 0px" });
+  function observeReveals(){ $$("[data-reveal],[data-reveal-left],[data-reveal-right]").forEach(function(e){ io.observe(e); }); }
+
+  /* ---------------- TYPE-ON-VIEW ---------------- */
+  var typed = {};
+  function typeInto(node, text, speed, startDelay){
+    if(node.getAttribute("data-typed")) return;
+    node.setAttribute("data-typed","1");
+    if(reduced){ node.textContent = text; return; }
+    var to = setTimeout(function(){
+      var i=0, last=0;
+      (function step(now){
+        if(!last) last = now;
+        var next = Math.min(text.length, Math.floor((now-last)/speed));
+        if(next !== i){ i = next; node.textContent = text.slice(0,i); }
+        if(i < text.length) requestAnimationFrame(step);
+      })(0);
+    }, startDelay||250);
+    typed[node.id||Math.random()] = to;
+  }
+  var typeIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting && en.target.hasAttribute("data-type")){
+        var speed = parseInt(en.target.getAttribute("data-speed")||"45",10);
+        var delay = parseInt(en.target.getAttribute("data-delay")||"250",10);
+        typeInto(en.target, en.target.getAttribute("data-text"), speed, delay);
+        typeIO.unobserve(en.target);
+      }
+    });
+  }, { threshold:0.25, rootMargin:"0px 0px -15% 0px" });
+
+  /* ---------------- PARTICLE CANVAS ---------------- */
+  function makeParticles(canvas, color, density){
+    var ctx = canvas.getContext("2d");
+    var parent = canvas.parentElement;
+    var w=0,h=0,parts=[],raf=0;
+    function resize(){
+      w=parent.clientWidth; h=parent.clientHeight;
+      var dpr=Math.min(window.devicePixelRatio||1,2);
+      canvas.width=Math.max(1,Math.floor(w*dpr)); canvas.height=Math.max(1,Math.floor(h*dpr));
+      canvas.style.width=w+"px"; canvas.style.height=h+"px"; ctx.setTransform(dpr,0,0,dpr,0,0);
+      var count=Math.min(140,Math.max(24,Math.floor(w*h*(density||0.00009))));
+      parts=[]; for(var i=0;i<count;i++) parts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-0.5)*0.22,vy:-0.12-Math.random()*0.32,r:1+Math.random()*2.3,a:0.18+Math.random()*0.55});
+    }
+    function draw(){
+      ctx.clearRect(0,0,w,h);
+      for(var i=0;i<parts.length;i++){ var p=parts[i]; p.x+=p.vx; p.y+=p.vy;
+        if(p.y<-12){p.y=h+12;p.x=Math.random()*w;} if(p.x<-12)p.x=w+12; if(p.x>w+12)p.x=-12;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle="rgba("+color+","+p.a+")"; ctx.shadowBlur=8; ctx.shadowColor="rgba("+color+","+p.a+")"; ctx.fill();
+      }
+    }
+    resize(); var ro=new ResizeObserver(resize); ro.observe(parent);
+    if(reduced){ draw(); } else { (function loop(){ draw(); raf=requestAnimationFrame(loop); })(); }
+  }
+
+  /* ---------------- FLOATING HEARTS ---------------- */
+  function fillHearts(container, count){
+    for(var i=0;i<count;i++){
+      var h=el("i","fa-solid fa-heart absolute");
+      h.style.cssText="position:absolute;bottom:-8%;left:"+rnd(0,100)+"%;font-size:"+rnd(11,37)+"px;color:"+(Math.random()>0.45?"#ff4d8d":"#ff7eb3")+";opacity:0;animation:drift-up "+rnd(11,25)+"s linear "+rnd(0,9)+"s infinite;--o:"+rnd(0.18,0.63);
+      container.appendChild(h);
+    }
+  }
+
+  /* ---------------- TIMELINE ---------------- */
+  function buildTimeline(){
+    var wrap = $("#timelineItems");
+    TIMELINE.forEach(function(item,i){
+      var left = i%2===0;
+      var row = el("div","relative pl-14 md:grid md:grid-cols-2 md:gap-12 md:pl-0");
+      var node = el("div","absolute left-5 top-1 z-10 -translate-x-1/2 md:left-1/2");
+      node.innerHTML='<span class="grid h-11 w-11 place-items-center rounded-full text-white ring-4 ring-background" style="background:linear-gradient(135deg,#ff4d8d,#6a1b9a);box-shadow:0 10px 24px -8px rgba(255,77,141,.7)"><i class="fa-solid '+item.icon+' text-sm"></i></span>';
+      row.appendChild(node);
+      var card = el("div","glass rounded-2xl p-6 shadow-soft md:p-7");
+      card.setAttribute(left?"data-reveal-left":"data-reveal-right","");
+      card.className += " md:col-span-1 " + (left ? "md:pr-12 md:text-right" : "md:col-start-2 md:pl-12");
+      card.style.transitionDelay = (i*0.05)+"s";
+      card.innerHTML='<p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary">'+item.date+'</p><h3 class="mt-2 font-display text-2xl font-bold text-ink">'+item.title+'</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">'+item.desc+'</p>';
+      row.appendChild(card);
+      wrap.appendChild(row);
+    });
+  }
+
+  /* ---------------- REASONS ---------------- */
+  function buildReasons(){
+    var grid=$("#reasonsGrid");
+    REASONS.forEach(function(r,i){
+      var b=el("button","reason-card block h-32 w-full text-left");
+      b.setAttribute("data-reveal",""); b.style.transitionDelay=((i%15)*0.02)+"s";
+      b.innerHTML =
+        '<div class="reason-inner relative h-full w-full" style="transition:transform .6s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d">'+
+          '<div class="backface-hidden absolute inset-0 grid place-items-center rounded-2xl glass"><span class="font-display text-3xl font-bold text-gradient">#'+(i+1)+'</span><span class="absolute bottom-3 flex items-center gap-1 text-[0.6rem] uppercase tracking-[0.2em] text-ink-soft"><i class="fa-solid fa-heart text-[0.6rem] text-primary"></i> tap to reveal</span></div>'+
+          '<div class="backface-hidden absolute inset-0 grid place-items-center rounded-2xl p-4 text-center" style="background:linear-gradient(135deg,#ff4d8d,#ff7eb3 45%,#6a1b9a);transform:rotateY(180deg)"><p class="text-[0.8rem] font-medium leading-snug text-white">'+r+'</p></div>'+
+        '</div>';
+      b.addEventListener("click",function(){
+        var inner=b.querySelector(".reason-inner");
+        var flipped=inner.classList.toggle("flipped");
+        inner.style.transform = flipped ? "rotateY(180deg)" : "rotateY(0deg)";
+      });
+      grid.appendChild(b);
+    });
+  }
+
+  /* ---------------- HEART GARDEN ---------------- */
+  function buildGarden(){
+    var box=$("#gardenBox"); var blooms=0; var EMOJIS=["🌸","🌷","💐","💗","💖","🦋","✨","🌺","🌻","❤️","🩷","💞"];
+    box.addEventListener("click",function(e){
+      var rect=box.getBoundingClientRect();
+      var x=e.clientX-rect.left, y=e.clientY-rect.top;
+      var b=el("div","absolute");
+      var emoji=EMOJIS[Math.floor(Math.random()*EMOJIS.length)];
+      var sc=rnd(0.7,1.6), rot=rnd(-22,22);
+      b.style.cssText="position:absolute;left:"+x+"px;top:"+y+"px;font-size:2.4rem;transform:translate(-50%,-50%) scale(0) rotate("+(rot-30)+"deg);opacity:0;transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .4s";
+      b.textContent=emoji; box.appendChild(b);
+      requestAnimationFrame(function(){ b.style.transform="translate(-50%,-130%) scale("+sc+") rotate("+rot+"deg)"; b.style.opacity="1"; });
+      setTimeout(function(){ b.style.opacity="0"; },2100);
+      setTimeout(function(){ b.remove(); },2700);
+      if(++blooms%6===0) heartBurst({x:e.clientX/window.innerWidth,y:e.clientY/window.innerHeight});
+    });
+  }
+
+  /* ---------------- SECRET LETTERS ---------------- */
+  function buildLetters(){
+    var wrap=$("#envelopes");
+    $("#letterCount").textContent = MESSAGES.length;
+    MESSAGES.forEach(function(m,i){
+      var btn=el("button","relative");
+      btn.setAttribute("data-reveal",""); btn.style.transitionDelay=((i%8)*0.03)+"s";
+      btn.innerHTML=
+        '<div class="relative h-24 w-32 overflow-hidden rounded-lg" style="background:linear-gradient(160deg,#ff7eb3,#ff4d8d);box-shadow:0 22px 45px -18px rgba(255,77,141,.8)">'+
+          '<div class="absolute inset-x-0 top-0 h-1/2" style="background:linear-gradient(160deg,#ffd1e6,#ff7eb3);clip-path:polygon(0 0,100% 0,50% 100%)"></div>'+
+          '<i class="fa-solid fa-heart absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 text-white/90" style="filter:drop-shadow(0 2px 4px rgba(0,0,0,.15))"></i>'+
+          '<span class="absolute bottom-1.5 left-1/2 -translate-x-1/2 text-[0.6rem] font-semibold tabular-nums text-white/90">'+(i+1)+'</span>'+
+        '</div>'+
+        '<span class="mt-2.5 block text-[0.65rem] uppercase tracking-[0.2em] text-ink-soft">Letter '+(i+1)+'</span>';
+      if(!reduced){ btn.style.animation="float-y "+(3+(i%6)*0.25)+"s ease-in-out "+(i*0.08)+"s infinite"; }
+      btn.addEventListener("click",function(){ openLetter(i); });
+      wrap.appendChild(btn);
+    });
+  }
+  function openLetter(index){
+    heartBurst();
+    var ov=el("div","fixed inset-0 z-[160] grid place-items-center bg-black/40 p-6");
+    ov.style.cssText="opacity:0;transition:opacity .3s;backdrop-filter:blur(4px)";
+    ov.innerHTML=
+      '<div class="relative w-full max-w-md rounded-[1.75rem] bg-[#fffdfb] p-8 text-center shadow-soft md:p-10" style="opacity:0;transform:scale(.6) translateY(40px);transition:all .5s cubic-bezier(.34,1.56,.64,1)">'+
+        '<button class="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full bg-accent/10 text-accent transition-colors hover:bg-accent/20" id="ltClose"><i class="fa-solid fa-xmark text-xs"></i></button>'+
+        '<div class="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-full text-white shadow-glow" style="background:linear-gradient(135deg,#ff4d8d,#6a1b9a)"><i class="fa-solid fa-envelope"></i></div>'+
+        '<p class="text-xs font-semibold uppercase tracking-[0.25em] text-primary">A secret letter for you</p>'+
+        '<p class="mt-1 text-[0.65rem] uppercase tracking-[0.2em] text-ink-soft">Letter '+(index+1)+' of '+MESSAGES.length+'</p>'+
+        '<p id="ltText" class="mt-4 min-h-[6rem] font-script text-2xl leading-relaxed text-ink md:text-3xl"></p>'+
+        '<div class="mt-6 flex items-center justify-center gap-2 text-sm text-ink-soft"><i class="fa-solid fa-heart text-primary text-xs"></i> love, me</div>'+
+      '</div>';
+    document.body.appendChild(ov);
+    requestAnimationFrame(function(){ ov.style.opacity="1"; var card=ov.firstElementChild; card.style.opacity="1"; card.style.transform="scale(1) translateY(0)"; });
+    var txt=$("#ltText");
+    setTimeout(function(){ typeInto(txt, MESSAGES[index], 40, 0); }, 350);
+    function close(){ ov.style.opacity="0"; setTimeout(function(){ ov.remove(); },320); document.removeEventListener("keydown",esc); }
+    function esc(e){ if(e.key==="Escape") close(); }
+    $("#ltClose").addEventListener("click",close);
+    ov.addEventListener("click",function(e){ if(e.target===ov) close(); });
+    document.addEventListener("keydown",esc);
+  }
+
+  /* ---------------- PROMISES + FINAL LETTER ---------------- */
+  function buildPromises(){
+    var ul=$("#promiseList");
+    PROMISES.forEach(function(p,i){
+      var li=el("li","flex gap-3");
+      li.innerHTML='<i class="fa-solid fa-pen-nib mt-3 shrink-0 text-primary"></i><span class="promise-text"></span>';
+      var span=li.querySelector(".promise-text");
+      span.setAttribute("data-type",""); span.setAttribute("data-text",p); span.setAttribute("data-speed","48"); span.setAttribute("data-delay",(500+i*350)+"");
+      ul.appendChild(li);
+    });
+  }
+  function setupFinalLetter(){
+    var n=$("#finalLetter");
+    n.setAttribute("data-text",FINAL_LETTER); n.setAttribute("data-speed","52"); n.setAttribute("data-delay","450");
+  }
+
+  /* ---------------- LOVE COUNTER ---------------- */
+  function startCounter(){
+    var target=new Date(START_DATE).getTime();
+    $("#startedOn").textContent=new Date(START_DATE).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
+    function tick(){
+      var d=Math.max(0,Date.now()-target), days=Math.floor(d/86400000); d-=days*86400000;
+      var h=Math.floor(d/3600000); d-=h*3600000;
+      var m=Math.floor(d/60000); d-=m*60000;
+      var s=Math.floor(d/1000);
+      $("#c-days").textContent=days; $("#c-hours").textContent=pad(h); $("#c-mins").textContent=pad(m); $("#c-secs").textContent=pad(s);
+    }
+    tick(); setInterval(tick,1000);
+  }
+
+  /* ---------------- TYPEWRITER (hero) ---------------- */
+  function startTypewriter(){
+    var node=$("#typewriter");
+    var words=["for only one person.","for you, and only you.","because you deserve the world.","pixel by pixel, with love."];
+    if(reduced){ node.textContent=words[0]; return; }
+    var wi=0, text="", del=false;
+    function step(){
+      var cur=words[wi%words.length]; var delay=del?38:70;
+      if(!del && text===cur) delay=1500;
+      if(del && text==="") delay=240;
+      setTimeout(function(){
+        if(!del && text===cur){ del=true; step(); return; }
+        if(del && text===""){ del=false; wi++; step(); return; }
+        text = del ? cur.slice(0,text.length-1) : cur.slice(0,text.length+1);
+        node.innerHTML=text+'<span class="ml-0.5 inline-block h-[1em] w-[2px] animate-blink bg-current align-middle"></span>';
+        step();
+      },delay);
+    }
+    step();
+  }
+
+  /* ---------------- ENDING SKY ---------------- */
+  function buildEnding(){
+    var sky=$("#endingSky"); var i;
+    for(i=0;i<80;i++){
+      var s=el("span","absolute rounded-full bg-white");
+      var sz=rnd(1,3.4);
+      s.style.cssText="top:"+rnd(0,100)+"%;left:"+rnd(0,100)+"%;width:"+sz+"px;height:"+sz+"px;animation:twinkle "+rnd(2,5.5)+"s ease-in-out "+rnd(0,4)+"s infinite";
+      sky.appendChild(s);
+    }
+    for(i=0;i<9;i++){
+      var l=el("div","absolute bottom-[-12%] rounded-full");
+      var sz=rnd(16,32);
+      l.style.cssText="left:"+rnd(6,94)+"%;width:"+sz+"px;height:"+(sz*1.4)+"px;background:radial-gradient(circle,#ffd1e6,#ff4d8d);box-shadow:0 0 26px 6px rgba(255,126,179,.6);animation:lantern-rise "+rnd(13,23)+"s ease-in-out "+rnd(0,9)+"s infinite";
+      sky.appendChild(l);
+    }
+  }
+
+  /* ---------------- CONFETTI ---------------- */
+  function heartBurst(origin){
+    if(!window.confetti) return;
+    var heart = window.confetti.shapeFromText ? window.confetti.shapeFromText({text:"❤",scalar:2}) : undefined;
+    window.confetti({ particleCount:44, spread:75, startVelocity:40, origin:origin||{x:0.5,y:0.5}, colors:["#ff4d8d","#ff7eb3","#6a1b9a","#ffd1e6","#ffffff"], scalar:heart?1.5:1, shapes:heart?[heart]:undefined, ticks:240, disableForReducedMotion:true });
+  }
+  function fireFireworks(ms){
+    if(!window.confetti) return; var end=Date.now()+(ms||2600), colors=["#ff4d8d","#ff7eb3","#6a1b9a","#ffffff"];
+    (function frame(){
+      window.confetti({particleCount:6,angle:60,spread:55,startVelocity:45,origin:{x:0,y:0.72},colors:colors,disableForReducedMotion:true});
+      window.confetti({particleCount:6,angle:120,spread:55,startVelocity:45,origin:{x:1,y:0.72},colors:colors,disableForReducedMotion:true});
+      if(Date.now()<end) requestAnimationFrame(frame);
+    })();
+  }
+  function bigCelebration(){
+    if(!window.confetti) return;
+    var heart=window.confetti.shapeFromText?window.confetti.shapeFromText({text:"❤",scalar:2.2}):undefined;
+    var def={startVelocity:48,spread:360,ticks:90,zIndex:9999,colors:["#ff4d8d","#ff7eb3","#6a1b9a","#ffffff"],scalar:1.6,disableForReducedMotion:true,shapes:heart?[heart]:undefined,gravity:0.9};
+    var shoot=function(){ window.confetti(Object.assign({},def,{particleCount:52,origin:{x:Math.random(),y:Math.random()*0.4}})); };
+    shoot(); setTimeout(shoot,220); setTimeout(shoot,480); setTimeout(shoot,760); fireFireworks(2400);
+  }
+
+  /* ---------------- SURPRISE ---------------- */
+  function setupSurprise(){
+    var btn=$("#dontClick"), wrap=$("#surpriseWrap"), label=$("#dontClickLabel"), note=$("#surpriseNote");
+    var triggered=false;
+    btn.addEventListener("click",function(){
+      if(triggered){ return; } triggered=true;
+      label.textContent="Surprise! 🎉";
+      note.classList.remove("hidden");
+      bigCelebration(); heartBurst();
+      fillHearts($("#surpriseHearts"), 20);
+      wrap.style.animation="shake .6s";
+      var kf="@keyframes shake{0%{transform:translate(0,0)}20%{transform:translate(-13px,6px)}40%{transform:translate(13px,-6px)}60%{transform:translate(-9px,4px)}80%{transform:translate(9px,-4px)}100%{transform:translate(0,0)}}";
+      var st=el("style"); st.textContent=kf; document.head.appendChild(st);
+      setTimeout(function(){ wrap.style.animation=""; },650);
+      setTimeout(function(){ openSurprisePopup(); }, 600);
+    });
+  }
+  function openSurprisePopup(){
+    var ov=el("div","fixed inset-0 z-[170] grid place-items-center bg-black/45 p-6");
+    ov.style.cssText="opacity:0;transition:opacity .3s;backdrop-filter:blur(4px)";
+    ov.innerHTML=
+      '<div class="relative w-full max-w-sm rounded-3xl bg-white p-8 text-center shadow-soft" style="opacity:0;transform:scale(.7) translateY(32px);transition:all .5s cubic-bezier(.34,1.56,.64,1)">'+
+        '<div class="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-full text-3xl shadow-glow" style="background:linear-gradient(135deg,#ff4d8d,#6a1b9a)">💖</div>'+
+        '<h3 class="font-display text-2xl font-bold text-ink">You clicked it! 🙈</h3>'+
+        '<p class="mt-3 text-ink-soft">I knew you couldn\'t resist — just like I can\'t resist you. Happy Girlfriend Day, my love. ❤️</p>'+
+        '<button class="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-6 py-2.5 font-semibold text-white transition-transform hover:scale-105" id="spClose">Close <i class="fa-solid fa-xmark text-xs"></i></button>'+
+      '</div>';
+    document.body.appendChild(ov);
+    requestAnimationFrame(function(){ ov.style.opacity="1"; var c=ov.firstElementChild; c.style.opacity="1"; c.style.transform="scale(1) translateY(0)"; });
+    function close(){ ov.style.opacity="0"; setTimeout(function(){ ov.remove(); },320); document.removeEventListener("keydown",esc); }
+    function esc(e){ if(e.key==="Escape") close(); }
+    $("#spClose").addEventListener("click",close); ov.addEventListener("click",function(e){ if(e.target===ov) close(); }); document.addEventListener("keydown",esc);
+  }
+
+  /* ---------------- AMBIENT AUDIO ---------------- */
+  var audio = (function(){
+    var ctx=null, master=null, playing=false, target=0.07;
+    function ensure(){
+      if(ctx) return;
+      var C=window.AudioContext||window.webkitAudioContext; if(!C) return;
+      ctx=new C(); master=ctx.createGain(); master.gain.value=0; master.connect(ctx.destination);
+      var filter=ctx.createBiquadFilter(); filter.type="lowpass"; filter.frequency.value=680; filter.Q.value=0.7; filter.connect(master);
+      [110,164.81,220,277.18,329.63].forEach(function(f,i){ var o=ctx.createOscillator(); o.type=i%2===0?"triangle":"sine"; o.frequency.value=f; o.detune.value=(i-2)*5; var g=ctx.createGain(); g.gain.value=0.18; o.connect(g); g.connect(filter); o.start(); });
+      var lfo=ctx.createOscillator(); lfo.frequency.value=0.05; var lg=ctx.createGain(); lg.gain.value=200; lfo.connect(lg); lg.connect(filter.frequency); lfo.start();
+    }
+    return {
+      play:function(){ ensure(); if(!ctx) return; if(ctx.state==="suspended") ctx.resume(); playing=true; master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(target,ctx.currentTime+1.8); updateIcon(); },
+      pause:function(){ if(!ctx) return; playing=false; master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(0.0001,ctx.currentTime+0.6); updateIcon(); },
+      toggle:function(){ if(playing) this.pause(); else this.play(); },
+      duck:function(on){ if(!ctx) return; var v=on?target*0.32:target; master.gain.cancelScheduledValues(ctx.currentTime); master.gain.linearRampToValueAtTime(v,ctx.currentTime+1.4); },
+      isPlaying:function(){ return playing; }
+    };
+    function updateIcon(){ var i=$("#soundToggle i"); i.className = playing ? "fa-solid fa-volume-high text-sm" : "fa-solid fa-volume-xmark text-sm"; }
+  })();
+
+  /* ---------------- SCROLL EFFECTS ---------------- */
+  var progress=$("#scrollProgress");
+  function onScroll(){
+    var st=document.documentElement.scrollTop||document.body.scrollTop;
+    var sh=(document.documentElement.scrollHeight||document.body.scrollHeight)-window.innerHeight;
+    progress.style.transform="scaleX("+(sh>0?st/sh:0)+")";
+    // timeline line
+    var tl=$("#timeline"); if(tl){ var r=tl.getBoundingClientRect(); var prog=Math.max(0,Math.min(1,(window.innerHeight/2 - r.top)/(r.height))); $("#timelineLine").style.transform="translateX(-50%) scaleY("+prog+")"; }
+    // hero parallax
+    var hc=$("#heroContent"); if(hc){ var hy=st; if(hy<window.innerHeight){ hc.style.opacity=Math.max(0,1-hy/(window.innerHeight*0.8)); hc.style.transform="translateY("+(hy*0.18)+"px) scale("+(1+hy/window.innerHeight*0.06)+")"; } }
+    // final letter audio duck
+    var fl=$("#finalLetterWrap"); if(fl){ var fr=fl.getBoundingClientRect(); audio.duck(fr.top < window.innerHeight*0.72 && fr.bottom > window.innerHeight*0.28); }
+  }
+
+  /* ---------------- MAGNETIC BUTTONS + MOUSE FOLLOWER ---------------- */
+  function setupMagnetic(){
+    if(isTouch) return;
+    $$("[data-magnetic],.magnetic-btn").forEach(function(btn){
+      btn.addEventListener("mousemove",function(e){ var r=btn.getBoundingClientRect(); var dx=(e.clientX-(r.left+r.width/2))*0.4, dy=(e.clientY-(r.top+r.height/2))*0.4; btn.style.transform="translate("+dx+"px,"+dy+"px)"; });
+      btn.addEventListener("mouseleave",function(){ btn.style.transform=""; });
+    });
+  }
+  function setupMouseFollower(){
+    if(reduced||isTouch) return;
+    var dot=$("#mouseFollower"); var trails=[];
+    document.addEventListener("mousemove",function(e){
+      dot.style.left=e.clientX+"px"; dot.style.top=e.clientY+"px"; dot.style.display="block";
+      if(Math.random()<0.25){
+        var t=el("i","fa-solid fa-heart");
+        t.style.cssText="position:fixed;left:"+e.clientX+"px;top:"+e.clientY+"px;color:#ff4d8d;font-size:11px;transform:translate(-50%,-50%);opacity:.85;transition:all .72s ease-out;pointer-events:none;z-index:119";
+        document.body.appendChild(t); requestAnimationFrame(function(){ t.style.opacity="0"; t.style.transform="translate(-50%,-180%) scale(1.6)"; });
+        setTimeout(function(){ t.remove(); },740);
+      }
+    });
+    document.addEventListener("mouseleave",function(){ dot.style.display="none"; });
+  }
+
+  /* ---------------- SMOOTH SCROLL (Lenis) + scroll-to ---------------- */
+  var lenis=null;
+  function setupLenis(){
+    if(reduced) return;
+    if(window.Lenis){ lenis=new Lenis({duration:1.15,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t));},smoothWheel:true}); (function raf(time){ lenis.raf(time); requestAnimationFrame(raf); })(); }
+  }
+  function scrollToId(id){
+    var t=document.getElementById(id); if(!t) return;
+    if(lenis) lenis.scrollTo(t,{offset:0}); else t.scrollIntoView({behavior:"smooth"});
+  }
+  $$("[data-scroll]").forEach(function(b){ b.addEventListener("click",function(){ scrollToId(b.getAttribute("data-scroll")); }); });
+
+  /* ---------------- LOADER ---------------- */
+  function runLoader(done){
+    var bar=$("#loaderBar"), pct=$("#loaderPct"), loader=$("#loader");
+    makeParticles($("#loaderParticles"),"255,77,141",0.00012);
+    var dur=reduced?400:2400, start=performance.now();
+    function tick(now){
+      var t=Math.min(1,(now-start)/dur); var e=1-Math.pow(1-t,3); var p=Math.round(e*100);
+      bar.style.width=p+"%"; pct.textContent=p+"%";
+      if(t<1) requestAnimationFrame(tick); else setTimeout(function(){ loader.style.transition="opacity .9s, transform .9s, filter .9s"; loader.style.opacity="0"; loader.style.transform="scale(1.05)"; loader.style.filter="blur(10px)"; setTimeout(function(){ loader.style.display="none"; document.body.classList.remove("locked"); done(); },900); },480);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------------- SOUND TOGGLE ---------------- */
+  $("#soundToggle").addEventListener("click",function(){ audio.toggle(); });
+
+  /* ---------------- INIT ---------------- */
+  function init(){
+    document.body.classList.add("locked");
+    makeParticles($("#particleCanvas"),"255,126,179");
+    fillHearts($("#heroHearts"),16);
+    fillHearts($("#surpriseHearts"),9);
+    buildTimeline();
+    buildReasons();
+    buildGarden();
+    buildLetters();
+    buildPromises();
+    setupFinalLetter();
+    buildEnding();
+    startCounter();
+    startTypewriter();
+    setupSurprise();
+    setupMagnetic();
+    setupMouseFollower();
+    setupLenis();
+    observeReveals();
+    $$("[data-type]").forEach(function(n){ typeIO.observe(n); });
+    window.addEventListener("scroll",onScroll,{passive:true});
+    window.addEventListener("resize",onScroll);
+    onScroll();
+    runLoader(function(){ /* after load */ });
+    // auto-start music on first interaction
+    var started=false;
+    function first(){ if(started) return; started=true; document.removeEventListener("pointerdown",first); }
+    document.addEventListener("pointerdown",first);
+  }
+
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+})();
+</script>
+</body>
+</html>
